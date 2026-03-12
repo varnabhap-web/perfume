@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add Product - Storeify Watches Admin">
+    <title>Add Product - Storeify Watches Admin</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">Storeify<span>.</span></a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <p class="sidebar-nav-title">Main</p>
+                <a href="dashboard.html" class="sidebar-nav-item">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products.html" class="sidebar-nav-item">
+                    <span class="icon">📦</span>
+                    <span>Products</span>
+                </a>
+                <a href="add-product.html" class="sidebar-nav-item active">
+                    <span class="icon">➕</span>
+                    <span>Add Product</span>
+                </a>
+                
+                <p class="sidebar-nav-title">Settings</p>
+                <a href="#" class="sidebar-nav-item">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="../index.html" class="sidebar-nav-item">
+                    <span class="icon">🌐</span>
+                    <span>View Website</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Admin</div>
+                        <div class="user-role">Store Manager</div>
+                    </div>
+                    <button class="logout-btn" onclick="handleLogout()" title="Logout">
+                        🚪
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-search">
+                    <input type="text" placeholder="Search products..." id="header-search">
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" title="Notifications">
+                        🔔
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="header-btn" title="Messages">
+                        💬
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div class="content-header">
+                    <h1 class="content-title">Add New Product</h1>
+                    <div class="content-actions">
+                        <a href="products.html" class="btn btn-secondary">
+                            ← Back to Products
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Alerts -->
+                <div id="alert-container"></div>
+
+                <!-- Product Form -->
+                <form class="card" id="product-form">
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <!-- Product Name -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Product Name <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    name="name" 
+                                    class="form-input" 
+                                    placeholder="Enter product name"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Category -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Category <span class="required">*</span>
+                                </label>
+                                <select name="category" class="form-select" required>
+                                    <option value="">Select category</option>
+                                    <!-- Categories will be loaded dynamically -->
+                                </select>
+                            </div>
+
+                            <!-- Price -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Price (₹) <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="number" 
+                                    name="price" 
+                                    class="form-input" 
+                                    placeholder="0.00"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Discount Price -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Discount Price (₹) <small style="font-weight: normal; color: var(--admin-text-light);">(Optional)</small>
+                                </label>
+                                <input 
+                                    type="number" 
+                                    name="discount_price" 
+                                    class="form-input" 
+                                    placeholder="0.00"
+                                    min="0"
+                                    step="0.01"
+                                >
+                                <p class="form-hint">Leave empty if no discount</p>
+                            </div>
+
+                            <!-- Stock Quantity -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Stock Quantity <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="number" 
+                                    name="stock_quantity" 
+                                    class="form-input" 
+                                    placeholder="0"
+                                    min="0"
+                                    required
+                                >
+                            </div>
+
+                            <!-- Product Image -->
+                            <div class="form-group full-width">
+                                <label class="form-label">
+                                    Product Image <span class="required">*</span>
+                                </label>
+                                <div class="image-upload" id="image-upload">
+                                    <input 
+                                        type="file" 
+                                        name="image" 
+                                        id="product-image" 
+                                        accept="image/*"
+                                        style="display: none;"
+                                        required
+                                    >
+                                    <div class="image-upload-content" id="upload-content">
+                                        <div class="image-upload-icon">📷</div>
+                                        <p class="image-upload-text">Click to upload product image</p>
+                                        <p class="image-upload-hint">PNG, JPG up to 5MB</p>
+                                    </div>
+                                    <img class="image-preview" id="image-preview" style="display: none;">
+                                </div>
+                                <p class="form-hint">Or enter image URL:</p>
+                                <input 
+                                    type="url" 
+                                    name="image_url" 
+                                    id="image-url" 
+                                    class="form-input" 
+                                    placeholder="https://example.com/image.jpg"
+                                >
+                            </div>
+
+                            <!-- Colors -->
+                            <div class="form-group full-width">
+                                <label class="form-label">Available Colors</label>
+                                <div class="color-selector" id="color-selector">
+                                    <!-- Colors will be loaded dynamically -->
+                                </div>
+                                <input type="hidden" name="colours" id="colours-input">
+                            </div>
+
+                            <!-- Description -->
+                            <div class="form-group full-width">
+                                <label class="form-label">
+                                    Description <span class="required">*</span>
+                                </label>
+                                <textarea 
+                                    name="description" 
+                                    class="form-textarea" 
+                                    placeholder="Enter product description..."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="form-group full-width">
+                                <label class="form-label">Tags</label>
+                                <div class="tag-input-container" id="tag-container">
+                                    <input 
+                                        type="text" 
+                                        class="tag-input" 
+                                        id="tag-input" 
+                                        placeholder="Add tags and press Enter..."
+                                    >
+                                </div>
+                                <input type="hidden" name="tags" id="tags-input">
+                                <p class="form-hint">Press Enter to add tags (e.g., premium, new, sale)</p>
+                            </div>
+
+                            <!-- Featured -->
+                            <div class="form-group">
+                                <label class="checkbox-group">
+                                    <input type="checkbox" name="featured" id="featured">
+                                    <span>Mark as Featured Product</span>
+                                </label>
+                            </div>
+
+                            <!-- Active -->
+                            <div class="form-group">
+                                <label class="checkbox-group">
+                                    <input type="checkbox" name="active" id="active" checked>
+                                    <span>Active (Visible on website)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--admin-border); display: flex; gap: 1rem; justify-content: flex-end;">
+                            <a href="products.html" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+                                <span>💾</span>
+                                <span>Save Product</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../config/config.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script>
+        // Check authentication
+        if (!isAdminLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+
+        // State
+        let selectedColors = [];
+        let tags = [];
+        let uploadedImageFile = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initSupabase();
+            loadCategories();
+            loadColors();
+            setupImageUpload();
+            setupTagInput();
+            setupForm();
+        });
+
+        // Load categories
+        function loadCategories() {
+            const select = document.querySelector('select[name="category"]');
+            const categories = CONFIG.categories.filter(c => c.id !== 'all');
+            
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat.id;
+                option.textContent = cat.name;
+                select.appendChild(option);
+            });
+        }
+
+        // Load colors
+        function loadColors() {
+            const container = document.getElementById('color-selector');
+            
+            container.innerHTML = CONFIG.colorOptions.map(color => `
+                <div class="color-option" onclick="toggleColor('${color.name}', this)">
+                    <input type="checkbox" value="${color.name}">
+                    <span class="color-dot" style="background-color: ${color.hex}"></span>
+                    <span>${color.name}</span>
+                </div>
+            `).join('');
+        }
+
+        // Toggle color selection
+        function toggleColor(colorName, element) {
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                element.classList.add('selected');
+                selectedColors.push(colorName);
+            } else {
+                element.classList.remove('selected');
+                selectedColors = selectedColors.filter(c => c !== colorName);
+            }
+            
+            document.getElementById('colours-input').value = JSON.stringify(selectedColors);
+        }
+
+        // Setup image upload
+        function setupImageUpload() {
+            const uploadArea = document.getElementById('image-upload');
+            const fileInput = document.getElementById('product-image');
+            const preview = document.getElementById('image-preview');
+            const uploadContent = document.getElementById('upload-content');
+            const urlInput = document.getElementById('image-url');
+
+            uploadArea.addEventListener('click', (e) => {
+                if (e.target !== urlInput) {
+                    fileInput.click();
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    handleImageFile(file);
+                }
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--admin-primary)';
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = '';
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = '';
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    handleImageFile(file);
+                }
+            });
+
+            // URL input
+            urlInput.addEventListener('input', (e) => {
+                if (e.target.value) {
+                    preview.src = e.target.value;
+                    preview.style.display = 'block';
+                    uploadContent.style.display = 'none';
+                    uploadArea.classList.add('has-image');
+                    uploadedImageFile = null;
+                }
+            });
+        }
+
+        function handleImageFile(file) {
+            uploadedImageFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const preview = document.getElementById('image-preview');
+                const uploadContent = document.getElementById('upload-content');
+                const uploadArea = document.getElementById('image-upload');
+                
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                uploadContent.style.display = 'none';
+                uploadArea.classList.add('has-image');
+                document.getElementById('image-url').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Setup tag input
+        function setupTagInput() {
+            const input = document.getElementById('tag-input');
+            const container = document.getElementById('tag-container');
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = input.value.trim().toLowerCase();
+                    if (tag && !tags.includes(tag)) {
+                        tags.push(tag);
+                        renderTags();
+                        input.value = '';
+                    }
+                }
+                if (e.key === 'Backspace' && !input.value && tags.length > 0) {
+                    tags.pop();
+                    renderTags();
+                }
+            });
+
+            // Focus input when clicking container
+            container.addEventListener('click', (e) => {
+                if (e.target === container) {
+                    input.focus();
+                }
+            });
+        }
+
+        function renderTags() {
+            const input = document.getElementById('tag-input');
+            const container = document.getElementById('tag-container');
+            
+            // Remove existing tags
+            container.querySelectorAll('.tag').forEach(tag => tag.remove());
+            
+            // Add tags before input
+            tags.forEach((tag, index) => {
+                const tagEl = document.createElement('span');
+                tagEl.className = 'tag';
+                tagEl.innerHTML = `
+                    ${tag}
+                    <span class="tag-remove" onclick="removeTag(${index})">✕</span>
+                `;
+                container.insertBefore(tagEl, input);
+            });
+            
+            document.getElementById('tags-input').value = JSON.stringify(tags);
+        }
+
+        function removeTag(index) {
+            tags.splice(index, 1);
+            renderTags();
+        }
+
+        // Setup form submission
+        function setupForm() {
+            const form = document.getElementById('product-form');
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading-spinner"></span> Saving...';
+                
+                try {
+                    const formData = new FormData(form);
+                    
+                    // Build product object
+                    const product = {
+                        name: formData.get('name'),
+                        category: formData.get('category'),
+                        price: parseFloat(formData.get('price')),
+                        discount_price: formData.get('discount_price') ? parseFloat(formData.get('discount_price')) : null,
+                        stock_quantity: parseInt(formData.get('stock_quantity')),
+                        description: formData.get('description'),
+                        colours: selectedColors,
+                        tags: tags,
+                        featured: document.getElementById('featured').checked,
+                        active: document.getElementById('active').checked
+                    };
+                    
+                    // Validate
+                    if (!product.name || !product.category || !product.price) {
+                        throw new Error('Please fill in all required fields');
+                    }
+                    
+                    // Handle image
+                    let imageUrl = formData.get('image_url');
+                    
+                    if (uploadedImageFile) {
+                        showAlert('info', 'Uploading image...');
+                        const { url, error } = await uploadProductImage(uploadedImageFile, product.name);
+                        if (error) {
+                            throw new Error('Failed to upload image: ' + error);
+                        }
+                        imageUrl = url;
+                    }
+                    
+                    if (!imageUrl) {
+                        throw new Error('Please provide a product image');
+                    }
+                    
+                    product.image_url = imageUrl;
+                    
+                    // Save product
+                    const { data, error } = await addProduct(product);
+                    
+                    if (error) {
+                        throw new Error(error);
+                    }
+                    
+                    showAlert('success', 'Product added successfully!');
+                    
+                    // Redirect after a delay
+                    setTimeout(() => {
+                        window.location.href = 'products.html';
+                    }, 1500);
+                    
+                } catch (error) {
+                    showAlert('error', error.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>💾</span><span>Save Product</span>';
+                }
+            });
+        }
+
+        // Show alert
+        function showAlert(type, message) {
+            const container = document.getElementById('alert-container');
+            const alertClasses = {
+                success: 'alert-success',
+                error: 'alert-danger',
+                info: 'alert-warning'
+            };
+            const icons = {
+                success: '✅',
+                error: '⚠️',
+                info: 'ℹ️'
+            };
+            
+            container.innerHTML = `
+                <div class="alert ${alertClasses[type]}">
+                    <span>${icons[type]}</span>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            if (type !== 'info') {
+                setTimeout(() => {
+                    container.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Logout handler
+        async function handleLogout() {
+            await adminLogout();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

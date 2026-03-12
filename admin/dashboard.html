@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - Storeify Watches">
+    <title>Dashboard - Storeify Watches Admin</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="sidebar-logo">Storeify<span>.</span></a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <p class="sidebar-nav-title">Main</p>
+                <a href="dashboard.html" class="sidebar-nav-item active">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="products.html" class="sidebar-nav-item">
+                    <span class="icon">📦</span>
+                    <span>Products</span>
+                </a>
+                <a href="add-product.html" class="sidebar-nav-item">
+                    <span class="icon">➕</span>
+                    <span>Add Product</span>
+                </a>
+                
+                <p class="sidebar-nav-title">Settings</p>
+                <a href="#" class="sidebar-nav-item">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="../index.html" class="sidebar-nav-item">
+                    <span class="icon">🌐</span>
+                    <span>View Website</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Admin</div>
+                        <div class="user-role">Store Manager</div>
+                    </div>
+                    <button class="logout-btn" onclick="handleLogout()" title="Logout">
+                        🚪
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-search">
+                    <input type="text" placeholder="Search products..." id="header-search">
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" title="Notifications">
+                        🔔
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="header-btn" title="Messages">
+                        💬
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div class="content-header">
+                    <h1 class="content-title">Dashboard</h1>
+                    <div class="content-actions">
+                        <a href="add-product.html" class="btn btn-primary">
+                            <span>➕</span>
+                            <span>Add Product</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Alerts -->
+                <div id="alert-container"></div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="total-products">0</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                        <span class="stat-change positive">+12%</span>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon green">✨</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="featured-products">0</div>
+                            <div class="stat-label">Featured Products</div>
+                        </div>
+                        <span class="stat-change positive">+5%</span>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon orange">📂</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="total-categories">6</div>
+                            <div class="stat-label">Categories</div>
+                        </div>
+                        <span class="stat-change">—</span>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon red">⚠️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="low-stock">0</div>
+                            <div class="stat-label">Low Stock Items</div>
+                        </div>
+                        <span class="stat-change negative">-2</span>
+                    </div>
+                </div>
+
+                <!-- Recent Products -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Products</h2>
+                        <a href="products.html" class="btn btn-secondary btn-sm">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-products-table">
+                                    <!-- Products will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Delete</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this product? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../config/config.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script>
+        // Check authentication
+        if (!isAdminLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+
+        // State
+        let products = [];
+        let productToDelete = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            initSupabase();
+            await loadDashboardData();
+            
+            // Setup header search
+            document.getElementById('header-search').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    window.location.href = `products.html?search=${encodeURIComponent(e.target.value)}`;
+                }
+            });
+        });
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                // Fetch all products
+                const { data, error } = await fetchProducts({});
+                
+                if (error) {
+                    showAlert('error', 'Failed to load products: ' + error);
+                    return;
+                }
+                
+                products = data;
+                
+                // Update stats
+                updateStats(products);
+                
+                // Render recent products
+                renderRecentProducts(products.slice(0, 5));
+                
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showAlert('error', 'Failed to load dashboard data');
+            }
+        }
+
+        // Update statistics
+        function updateStats(products) {
+            const totalProducts = products.length;
+            const featuredProducts = products.filter(p => p.featured).length;
+            const lowStock = products.filter(p => p.stock_quantity <= 5 && p.stock_quantity > 0).length;
+            const outOfStock = products.filter(p => p.stock_quantity === 0).length;
+            
+            document.getElementById('total-products').textContent = totalProducts;
+            document.getElementById('featured-products').textContent = featuredProducts;
+            document.getElementById('low-stock').textContent = lowStock + outOfStock;
+        }
+
+        // Render recent products table
+        function renderRecentProducts(products) {
+            const tbody = document.getElementById('recent-products-table');
+            
+            if (products.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 2rem;">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📦</div>
+                                <h3>No products yet</h3>
+                                <p>Add your first product to get started</p>
+                                <a href="add-product.html" class="btn btn-primary">Add Product</a>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = products.map(product => {
+                const category = CONFIG.categories.find(c => c.id === product.category);
+                const categoryName = category ? category.name : product.category;
+                
+                let stockBadge = 'badge-success';
+                let stockText = 'In Stock';
+                if (product.stock_quantity === 0) {
+                    stockBadge = 'badge-danger';
+                    stockText = 'Out of Stock';
+                } else if (product.stock_quantity <= 5) {
+                    stockBadge = 'badge-warning';
+                    stockText = 'Low Stock';
+                }
+                
+                return `
+                    <tr>
+                        <td>
+                            <div class="table-product">
+                                <img src="${product.image_url || '../assets/images/placeholder.jpg'}" 
+                                     alt="${product.name}" 
+                                     class="table-product-img">
+                                <div class="table-product-info">
+                                    <h4>${product.name}</h4>
+                                    <p>${product.colours?.length || 0} colors</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge badge-secondary">${categoryName}</span>
+                        </td>
+                        <td>
+                            <strong>${formatPrice(product.discount_price || product.price)}</strong>
+                            ${product.discount_price ? `<br><small style="text-decoration: line-through; color: var(--admin-text-light);">${formatPrice(product.price)}</small>` : ''}
+                        </td>
+                        <td>${product.stock_quantity}</td>
+                        <td>
+                            <span class="badge ${stockBadge}">${stockText}</span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <a href="edit-product.html?id=${product.id}" class="btn-icon edit" title="Edit">
+                                    ✏️
+                                </a>
+                                <button class="btn-icon delete" onclick="openDeleteModal('${product.id}')" title="Delete">
+                                    🗑️
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Delete modal functions
+        function openDeleteModal(productId) {
+            productToDelete = productId;
+            document.getElementById('delete-modal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            productToDelete = null;
+            document.getElementById('delete-modal').classList.remove('active');
+        }
+
+        // Confirm delete
+        document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+            if (!productToDelete) return;
+            
+            const btn = document.getElementById('confirm-delete-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> Deleting...';
+            
+            try {
+                const { success, error } = await deleteProduct(productToDelete);
+                
+                if (error) {
+                    throw new Error(error);
+                }
+                
+                closeDeleteModal();
+                showAlert('success', 'Product deleted successfully');
+                await loadDashboardData();
+                
+            } catch (error) {
+                showAlert('error', 'Failed to delete product: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Delete';
+            }
+        });
+
+        // Show alert
+        function showAlert(type, message) {
+            const container = document.getElementById('alert-container');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '✅' : '⚠️';
+            
+            container.innerHTML = `
+                <div class="alert ${alertClass}">
+                    <span>${icon}</span>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Logout handler
+        async function handleLogout() {
+            await adminLogout();
+            window.location.href = 'login.html';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('delete-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('delete-modal')) {
+                closeDeleteModal();
+            }
+        });
+    </script>
+</body>
+</html>

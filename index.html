@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Storeify Watches - Premium lifestyle accessories including watches, perfumes, sunglasses, and couple accessories.">
+    <title>Storeify Watches - Premium Lifestyle Accessories</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Storeify<span>.</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="products.html?category=watches">Watches</a></li>
+                <li><a href="products.html?category=perfumes">Perfumes</a></li>
+                <li><a href="products.html?category=sunglasses">Sunglasses</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-subtitle">Premium Collection 2024</p>
+                <h1 class="hero-title">Elevate Your Style With <span>Storeify</span></h1>
+                <p class="hero-description">
+                    Discover our curated collection of premium watches, luxurious perfumes, 
+                    stylish sunglasses, and exclusive couple accessories. Quality meets elegance.
+                </p>
+                <div class="hero-buttons">
+                    <a href="products.html" class="btn btn-primary btn-lg">Shop Now</a>
+                    <a href="products.html?category=watches" class="btn btn-outline btn-lg">View Watches</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" 
+                     alt="Premium Watch Collection">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Browse By Category</p>
+                <h2 class="section-title">Find Your Perfect Match</h2>
+                <p class="section-description">
+                    Explore our wide range of premium lifestyle products designed to complement your unique style.
+                </p>
+            </div>
+            <div class="categories-grid" id="categories-grid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Handpicked For You</p>
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-description">
+                    Our most popular items, carefully selected for their exceptional quality and style.
+                </p>
+            </div>
+            <div class="products-grid" id="featured-products">
+                <!-- Products will be loaded dynamically -->
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="products.html" class="btn btn-primary btn-lg">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Why Storeify</p>
+                <h2 class="section-title">The Storeify Difference</h2>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" style="text-align: left;">
+                    <div class="category-icon">✨</div>
+                    <h3 class="category-name">Premium Quality</h3>
+                    <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7;">
+                        Every product in our collection is carefully curated and quality-tested to ensure you receive only the best.
+                    </p>
+                </div>
+                <div class="category-card" style="text-align: left;">
+                    <div class="category-icon">🚚</div>
+                    <h3 class="category-name">Fast Delivery</h3>
+                    <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7;">
+                        We partner with reliable courier services to ensure your orders reach you quickly and safely.
+                    </p>
+                </div>
+                <div class="category-card" style="text-align: left;">
+                    <div class="category-icon">💬</div>
+                    <h3 class="category-name">Easy Ordering</h3>
+                    <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7;">
+                        Order directly through WhatsApp for a seamless and personalized shopping experience.
+                    </p>
+                </div>
+                <div class="category-card" style="text-align: left;">
+                    <div class="category-icon">🔄</div>
+                    <h3 class="category-name">Easy Returns</h3>
+                    <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7;">
+                        Not satisfied? We offer hassle-free returns within 7 days of delivery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Storeify<span>.</span></a>
+                    <p>
+                        Your destination for premium lifestyle accessories. 
+                        We bring you the finest watches, perfumes, sunglasses, 
+                        and couple accessories with exceptional quality.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="WhatsApp">💬</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">All Products</a></li>
+                        <li><a href="products.html?category=watches">Watches</a></li>
+                        <li><a href="products.html?category=perfumes">Perfumes</a></li>
+                        <li><a href="products.html?category=sunglasses">Sunglasses</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?category=couple-accessories">Couple Accessories</a></li>
+                        <li><a href="products.html?category=lifestyle">Lifestyle</a></li>
+                        <li><a href="products.html?featured=true">Featured</a></li>
+                        <li><a href="products.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="icon">📍</span>
+                            <span>123 Fashion Street, Mumbai, India 400001</span>
+                        </li>
+                        <li>
+                            <span class="icon">📞</span>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li>
+                            <span class="icon">✉️</span>
+                            <span>support@storeifywatches.com</span>
+                        </li>
+                        <li>
+                            <span class="icon">🕐</span>
+                            <span>Mon - Sat: 10AM - 8PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Storeify Watches. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="admin/login.html">Admin Login</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="config/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
